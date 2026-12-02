@@ -1,5 +1,5 @@
 # This image is from python:3.14-slim-trixie (https://hub.docker.com/_/python)
-FROM python@sha256:ce40764625a4ff50df3548277632e7f96c4e77fe75fa848aae9885476e7df5a4
+FROM python@sha256:e4bc83a3314d078d651f06c8440e9a03ba892ee2f6577437f174abd8731fb343
 
 WORKDIR /app
 
