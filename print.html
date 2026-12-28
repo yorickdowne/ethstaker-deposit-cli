@@ -1138,7 +1138,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <p>Generate pruned registration calldata on a devnet:</p>
 <pre><code class="language-sh">./deposit.sh --non_interactive pq-registration \
   --role validator \
-  --devnet_chain_setting '{"network_name":"hegota-devnet-2","genesis_fork_version":"&lt;FORK_VER&gt;","exit_fork_version":"&lt;EXIT_VER&gt;","chain_id":&lt;CHAIN_ID&gt;}' \
+  --devnet_chain_setting '{"network_name":"hegota-devnet-2","genesis_fork_version":"&lt;FORK_VER&gt;","exit_fork_version":"&lt;EXIT_VER&gt;","chain_id":&lt;CHAIN_ID&gt;,"genesis_validator_root":"&lt;GENESIS_VALIDATORS_ROOT&gt;"}' \
   --mnemonic "&lt;MNEMONIC&gt;" \
   --start_index 0 \
   --num_keys 1 \
@@ -1231,7 +1231,7 @@ jq .pubkey ./verification_key/keystore-m_12381_3600_0_0_0-&lt;timestamp&gt;.json
 <h2 id="example-usage-12"><a class="header" href="#example-usage-12">Example Usage</a></h2>
 <p>A devnet with pruned leanXMSS keys:</p>
 <pre><code class="language-sh">./deposit new-mnemonic \
-  --devnet_chain_setting '{"network_name":"&lt;NAME&gt;","genesis_fork_version":"&lt;FORK_VER&gt;","exit_fork_version":"&lt;EXIT_VER&gt;","chain_id":&lt;CHAIN_ID&gt;}' \
+  --devnet_chain_setting '{"network_name":"&lt;NAME&gt;","genesis_fork_version":"&lt;FORK_VER&gt;","exit_fork_version":"&lt;EXIT_VER&gt;","chain_id":&lt;CHAIN_ID&gt;,"genesis_validator_root":"&lt;GENESIS_VALIDATORS_ROOT&gt;"}' \
   --devnet_leanxmss_leaves 16
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="leanxmss-leaf-reuse"><a class="header" href="#leanxmss-leaf-reuse">leanXMSS Leaf Reuse</a></h1>
@@ -1556,7 +1556,7 @@ git push origin v1.0.0
 <li>Check the <em>Set as a pre-release</em> checkbox if and only if the version from step 3/4 carries a pre-release suffix — these must agree, or the ci-pypi workflow will refuse to publish in the next step.</li>
 <li>Click the <em>Publish release</em> button. This triggers:
 <ul>
-<li><a href="https://github.com/ethstaker/ethstaker-deposit-cli/actions/workflows/pypi.yml">the ci-pypi workflow</a>, which cross-checks the VERSION file's pre-release status against this release's <em>Set as a pre-release</em> flag, then builds and publishes the package to PyPI regardless of pre-release status. This workflow waits for approval against the <code>pypi</code> environment's protection rule — open the workflow run in the Actions tab and approve the pending deployment to let it proceed.</li>
+<li><a href="https://github.com/ethstaker/ethstaker-deposit-cli/actions/workflows/pypi.yml">the ci-pypi workflow</a>, which cross-checks the VERSION file's pre-release status against this release's <em>Set as a pre-release</em> flag, then builds the package, checks that its wheel is complete and runs once installed, and publishes it to PyPI regardless of pre-release status. This workflow waits for approval against the <code>pypi</code> environment's protection rule — open the workflow run in the Actions tab and approve the pending deployment to let it proceed.</li>
 <li><a href="https://github.com/ethstaker/ethstaker-deposit-cli/actions/workflows/docker-latest.yml">the docker-latest workflow</a>, which points the <code>latest</code> Docker tag at this release's image — unless it was checked as a pre-release in step 8, in which case <code>latest</code> is left untouched.</li>
 </ul>
 </li>
