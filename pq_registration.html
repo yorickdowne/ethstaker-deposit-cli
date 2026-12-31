@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light" dir="ltr">
+<html lang="en" class="light sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -7,43 +7,57 @@
 
 
         <!-- Custom HTML head -->
-        
+
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" href="highlight.css">
-        <link rel="stylesheet" href="tomorrow-night.css">
-        <link rel="stylesheet" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
-    </head>
-    <body class="sidebar-visible no-js">
-    <div id="body-container">
-        <!-- Provide site root to javascript -->
-        <script>
-            var path_to_root = "";
-            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
-        </script>
 
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-a6e1d333.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-983177cb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
-                var theme = localStorage.getItem('mdbook-theme');
-                var sidebar = localStorage.getItem('mdbook-sidebar');
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
 
                 if (theme.startsWith('"') && theme.endsWith('"')) {
                     localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
@@ -57,87 +71,69 @@
 
         <!-- Set the theme before any content is loaded, prevents flash -->
         <script>
-            var theme;
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
-            var html = document.querySelector('html');
+            const html = document.documentElement;
             html.classList.remove('light')
             html.classList.add(theme);
-            var body = document.querySelector('body');
-            body.classList.remove('no-js')
-            body.classList.add('js');
+            html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
-            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            body.classList.remove('sidebar-visible');
-            body.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded "><a href="landing.html"><strong aria-hidden="true">1.</strong> Ethstaker Deposit CLI</a></li><li class="chapter-item expanded "><a href="quick_setup.html"><strong aria-hidden="true">2.</strong> Quick Setup</a></li><li class="chapter-item expanded "><a href="other_install_options.html"><strong aria-hidden="true">3.</strong> Other Install Options</a></li><li class="chapter-item expanded affix "><li class="part-title">Commands</li><li class="chapter-item expanded "><a href="new_mnemonic.html"><strong aria-hidden="true">4.</strong> New Mnemonic</a></li><li class="chapter-item expanded "><a href="existing_mnemonic.html"><strong aria-hidden="true">5.</strong> Existing Mnemonic</a></li><li class="chapter-item expanded "><a href="generate_mnemonic.html"><strong aria-hidden="true">6.</strong> Generate Mnemonic</a></li><li class="chapter-item expanded "><a href="generate_bls_to_execution_change.html"><strong aria-hidden="true">7.</strong> Generate BLS to Execution Change</a></li><li class="chapter-item expanded "><a href="generate_bls_to_execution_change_keystore.html"><strong aria-hidden="true">8.</strong> Generate BLS to Execution Change Keystore</a></li><li class="chapter-item expanded "><a href="exit_transaction_keystore.html"><strong aria-hidden="true">9.</strong> Exit Transaction Keystore</a></li><li class="chapter-item expanded "><a href="exit_transaction_mnemonic.html"><strong aria-hidden="true">10.</strong> Exit Transaction Mnemonic</a></li><li class="chapter-item expanded "><a href="partial_deposit.html"><strong aria-hidden="true">11.</strong> Partial Deposit</a></li><li class="chapter-item expanded "><a href="test_keystore.html"><strong aria-hidden="true">12.</strong> Test Keystore</a></li><li class="chapter-item expanded "><a href="builder.html"><strong aria-hidden="true">13.</strong> Builder</a></li><li class="chapter-item expanded "><a href="pq_registration.html" class="active"><strong aria-hidden="true">14.</strong> PQ Registration</a></li><li class="chapter-item expanded affix "><li class="part-title">End to End Usage</li><li class="chapter-item expanded "><a href="scripted_keygen.html"><strong aria-hidden="true">15.</strong> Fully Automatic Key Generation</a></li><li class="chapter-item expanded "><a href="verify_mnemonic.html"><strong aria-hidden="true">16.</strong> Mnemonic Verification</a></li><li class="chapter-item expanded "><a href="leanxmss_keystores.html"><strong aria-hidden="true">17.</strong> leanXMSS Keystores</a></li><li class="chapter-item expanded "><a href="leanxmss_leaf_reuse.html"><strong aria-hidden="true">18.</strong> leanXMSS Leaf Reuse</a></li><li class="chapter-item expanded affix "><li class="part-title">File formats</li><li class="chapter-item expanded "><a href="keystore_file.html"><strong aria-hidden="true">19.</strong> Keystore</a></li><li class="chapter-item expanded "><a href="deposit_data_file.html"><strong aria-hidden="true">20.</strong> Deposit Data</a></li><li class="chapter-item expanded "><a href="bls_to_execution_change_file.html"><strong aria-hidden="true">21.</strong> BLS to Execution Change</a></li><li class="chapter-item expanded "><a href="bls_to_execution_change_keystore_file.html"><strong aria-hidden="true">22.</strong> BLS to Execution Change Keystore</a></li><li class="chapter-item expanded "><a href="signed_exit_transaction_file.html"><strong aria-hidden="true">23.</strong> Signed Exit Transaction</a></li><li class="chapter-item expanded "><a href="signing_protection_file.html"><strong aria-hidden="true">24.</strong> Signing Protection</a></li><li class="chapter-item expanded affix "><li class="part-title">Development</li><li class="chapter-item expanded "><a href="local_development.html"><strong aria-hidden="true">25.</strong> Local Development</a></li><li class="chapter-item expanded "><a href="release_process.html"><strong aria-hidden="true">26.</strong> Release Process</a></li><li class="chapter-item expanded "><a href="reporting_vulnerability.html"><strong aria-hidden="true">27.</strong> Reporting a Vulnerability</a></li></ol>
-            </div>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
-        </script>
-
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -145,46 +141,52 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="pq-registration"><a class="header" href="#pq-registration">pq-registration</a></h1>
 <div class="warning">
 Including sensitive arguments when executing CLI commands poses a security risk, as these values can be accessible through disk and shell history. This exposure can allow other users, including admins and malicious actors, to gain access to sensitive information, putting your funds at risk.
 </div>
+
 <h2 id="description"><a class="header" href="#description">Description</a></h2>
-<p>Generates <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> post-quantum registration calldata offline for validators or builders. Account seeds are derived from your mnemonic per <a href="https://eips.ethereum.org/EIPS/eip-8517">ERC-8517</a> (<code>m/5326/3600/&lt;chain_id&gt;/&lt;role&gt;/&lt;account&gt;</code>).</p>
+<p>Generates <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> post-quantum registration calldata offline for validators or builders. Account seeds are derived from your mnemonic per <a href="https://eips.ethereum.org/EIPS/eip-8517">ERC-8517</a> (<code>m/5326/3600/&lt;chain_id&gt;/&lt;role&gt;/&lt;account&gt;/0</code>).</p>
 <p>The command works in one of two modes:</p>
 <ul>
 <li><strong>Build</strong> (default): builds each account's leanXMSS key, writes its <a href="https://eips.ethereum.org/EIPS/eip-8519">ERC-8519</a> keystore and tree cache, then signs the registration. A full key takes hours: the command measures this machine first, warns how long it will take, builds one key at a time on all CPU cores, and shows the time remaining. These are the same keystores <code>new-mnemonic</code> and <code>existing-mnemonic</code> write.</li>
 <li><strong>Reuse</strong> (<code>--pq_keystores_folder</code>): signs with keystores and tree caches written earlier by <code>new-mnemonic</code>, <code>existing-mnemonic</code> or this command, instead of building the keys again. Each key loads from its tree cache in seconds. Only for keys not yet imported into a validator client or signer: see <a href="signing_protection_file.html#the-only-safeguard">the only safeguard</a>.</li>
 </ul>
-<p>In both modes, a validator's VRF tree is then built, which takes minutes for a full tree on the CPU (one at a time, with a time remaining) or seconds on a GPU with <code>--use-gpu</code>.</p>
+<p>In both modes, the public key and a validator's VRF root come from the keystore, once its password is checked. The VRF tree is not built again, and neither is the tree of a full leanXMSS key.</p>
 <p>The command does not connect to a node or broadcast transactions. Submit the generated <code>calldata</code> online from the validator's withdrawal address (the validator must have <code>0x01</code> or <code>0x02</code> execution withdrawal credentials; a <code>0x00</code> validator first needs a BLS-to-execution change) or the builder's execution address (<code>0xb0</code>). A registration does not switch a <code>0x01</code> validator to compounding <code>0x02</code>: that is a separate <a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> consolidation request into itself. A sweep threshold takes effect at the post-quantum switchover, for <code>0x01</code> and <code>0x02</code> validators alike.</p>
 <p>The calldata follows the <code>hegota-devnet-2</code> version of <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a>. The contracts of <code>hegota-devnet-1</code> reject its registrations, and registrations made by an earlier build of this tool are rejected on <code>hegota-devnet-2</code>: make new ones, with new keys if the old ones are already imported into a validator client or signer.</p>
 <p>Requires <code>eth-xmss-vrf</code>, which ships wheels for Linux (<code>x86_64</code>, <code>aarch64</code>), macOS (<code>arm64</code>, <code>x86_64</code>), and Windows (<code>amd64</code>, <code>arm64</code>).</p>
@@ -198,14 +200,14 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <li><code>--start_index</code> / <code>--num_keys</code>: starting account index (default <code>0</code>) and number of keys (default <code>1</code>, ignored when <code>--bls_pubkeys</code> is passed). The index always selects the ERC-8517 PQ account, and also the ERC-2334 BLS key when BLS pubkeys are derived. With <code>--bls_pubkeys</code> or <code>--from_json</code>, see <a href="#later-runs">Later runs</a>.</li>
 <li><code>--sweep_thresholds</code> (validators only): custom sweep threshold of each validator in whole ETH, from <code>32</code> to <code>8192</code>, comma- or space-separated in validator order. <code>0</code> or <code>none</code> (any case) sets no custom threshold, which keeps the default. A single value applies to every validator that registers. At the switchover, a threshold below the validator's effective balance is raised to that balance.</li>
 <li><code>--consolidation_targets</code> (validators only): the BLS public key of the validator each validator consolidates into at the post-quantum switchover, comma- or space-separated in validator order. <code>none</code>, <code>self</code> (any case) or the validator's own public key means the validator registers its PQ key. A target that itself consolidates into another validator in this run is refused, as it never registers and the consolidation would be ignored. A single value applies to every validator: with <code>--num_keys 10 --consolidation_targets &lt;pubkey of index 0&gt;</code>, index <code>0</code> registers and indices <code>1</code> to <code>9</code> consolidate into it; give index <code>0</code> a sweep threshold of at least <code>321</code> to hold them and their rewards, see <a href="#consolidation-capacity">Consolidation capacity</a>.</li>
-<li><code>--devnet_leanxmss_leaves</code>: devnet-only option (requires <code>--devnet_chain_setting</code>, rejected on built-in chains other than <a href="leanxmss_keystores.html#ephemery">Ephemery</a>) that builds pruned XMSS and VRF trees over leaves <code>0</code> to <code>N - 1</code>, with <code>N</code> a power of two, in seconds instead of hours.</li>
-<li><code>--use-gpu</code>: hashes full leanXMSS keys (in build mode, in minutes per key instead of hours) and full validator VRF trees (in both build and reuse modes, in seconds per tree instead of minutes) on the GPU. Only samples of the GPU's work are cross-checked against eth-xmss-vrf: <code>--build-twice</code> also catches random faults in the rest. Does not work in WSL2 or Docker. See <a href="leanxmss_keystores.html#gpu-keygen">leanXMSS keystores</a>.</li>
+<li><code>--devnet_leanxmss_leaves</code>: devnet-only option (requires <code>--devnet_chain_setting</code>, rejected on built-in chains other than <a href="leanxmss_keystores.html#ephemery">Ephemery</a>) that builds pruned XMSS and VRF trees over leaves <code>0</code> to <code>N - 1</code>, with <code>N</code> a power of two of at least <code>65536</code> (<code>2^16</code>), in seconds instead of hours.</li>
+<li><code>--use-gpu</code>: in build mode, hashes full leanXMSS keys and validator VRF trees on the GPU, in minutes per key instead of hours. It changes nothing in reuse mode, which builds no full keys. Only samples of the GPU's work are cross-checked against eth-xmss-vrf: <code>--build-twice</code> also catches random faults in the rest. Does not work in WSL2 or Docker. See <a href="leanxmss_keystores.html#gpu-keygen">leanXMSS keystores</a>.</li>
 <li><code>--max-threads</code>: uses at most this many CPU threads to build leanXMSS keys and VRF trees. Cannot be used with <code>--use-gpu</code>. See <a href="leanxmss_keystores.html#time-and-memory">leanXMSS keystores</a>.</li>
-<li><code>--build-twice</code>: builds each leanXMSS key and VRF tree twice, on the CPU or with <code>--use-gpu</code> on the GPU, and compares the two, to safeguard against hardware failure. This takes twice as long. If the two differ, nothing is registered and the keystores the run built are deleted. Keystores of <code>--pq_keystores_folder</code> are neither built again nor deleted: only their VRF trees are built twice. See <a href="leanxmss_keystores.html#building-keys-twice">leanXMSS keystores</a>.</li>
+<li><code>--build-twice</code>: builds each leanXMSS key and VRF tree twice, on the CPU or with <code>--use-gpu</code> on the GPU, and compares the two, to safeguard against hardware failure. This takes twice as long. If the two differ, nothing is registered and the keystores the run built are deleted. Keystores of <code>--pq_keystores_folder</code> are neither built again nor deleted: for them, only the keys derived from the mnemonic are compared. See <a href="leanxmss_keystores.html#building-keys-twice">leanXMSS keystores</a>.</li>
 <li><code>--keystore_password</code>: password of the keystores. In build mode it encrypts the new keystores; in reuse mode it decrypts the existing ones. It is asked for only when a validator or builder registers: a run of consolidations writes no keystore and needs neither it nor <code>--mnemonic</code>.</li>
 <li><code>--folder</code>: parent directory where <code>validator_keys/</code> (or <code>builder_keys/</code>) is created for the keystores and tree caches, in build mode.</li>
 <li><code>--pq_registrations_folder</code>: parent directory where <code>pq_registrations/</code> is created. Defaults to <code>--folder</code>.</li>
-<li><code>--pq_keystores_folder</code>: turns on reuse mode. A folder holding one <code>keystore-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;-*.json</code> keystore, with its <code>.treecache</code>, for each account to register, such as the <code>validator_keys</code> folder of <code>new-mnemonic</code>. The keystores are checked against <code>--mnemonic</code> before use. Devnet keystores need the same <code>--devnet_leanxmss_leaves</code> they were built with.</li>
+<li><code>--pq_keystores_folder</code>: turns on reuse mode. A folder holding one <code>keystore-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;_0-*.json</code> keystore, with its <code>.xmsscache</code>, for each account to register, such as the <code>validator_keys</code> folder of <code>new-mnemonic</code>. The keystores are checked against <code>--mnemonic</code> before use. Devnet keystores need the same <code>--devnet_leanxmss_leaves</code> they were built with.</li>
 </ul>
 <h2 id="using-a-new-mnemonic"><a class="header" href="#using-a-new-mnemonic">Using a new mnemonic</a></h2>
 <p>The PQ keys do not have to come from the mnemonic of your BLS keys. To have the command generate a new one, give the BLS public keys of your validators or builders with <code>--bls_pubkeys</code> or <code>--from_json</code>, and leave out <code>--mnemonic</code>:</p>
@@ -232,20 +234,32 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 </code></pre>
 <h3 id="structure"><a class="header" href="#structure">Structure</a></h3>
 <p>The file is one JSON object with these keys:</p>
-<div class="table-wrapper"><table><thead><tr><th>Key</th><th>Type</th><th>Constraint</th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type</th><th>Constraint</th></tr>
+</thead>
+<tbody>
 <tr><td><code>role</code></td><td>string</td><td>Required. <code>"validator"</code> or <code>"builder"</code>, exactly (lower case).</td></tr>
 <tr><td><code>chain_id</code></td><td>integer</td><td>Required. The EIP-155 chain ID of the network the file is for, such as <code>560048</code> for Hoodi or <code>1</code> for mainnet. If it differs from the chain ID of <code>--chain</code> or <code>--devnet_chain_setting</code>, the command refuses the file, once the network is chosen.</td></tr>
 <tr><td><code>data</code></td><td>array</td><td>Required. At least one entry.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
 <p>Each entry of <code>data</code> is an object with these keys:</p>
-<div class="table-wrapper"><table><thead><tr><th>Key</th><th>Type</th><th>Role</th><th>Constraint</th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type</th><th>Role</th><th>Constraint</th></tr>
+</thead>
+<tbody>
 <tr><td><code>pubkey</code></td><td>string</td><td>both</td><td>Required. The 48-byte BLS public key to register or consolidate, in hex, with or without <code>0x</code>.</td></tr>
-<tr><td><code>index</code></td><td>integer</td><td>both</td><td>Optional, see <a href="#indices">Indices</a>. The account index of the entry's PQ key: <code>m/5326/3600/&lt;chain_id&gt;/&lt;role&gt;/&lt;index&gt;</code>. <code>0</code> to <code>2147483647</code>.</td></tr>
+<tr><td><code>index</code></td><td>integer</td><td>both</td><td>Optional, see <a href="#indices">Indices</a>. The account index of the entry's PQ key: <code>m/5326/3600/&lt;chain_id&gt;/&lt;role&gt;/&lt;index&gt;/0</code>. <code>0</code> to <code>2147483647</code>.</td></tr>
 <tr><td><code>sweep_threshold</code></td><td>integer</td><td>validator</td><td>Optional. Custom sweep threshold in whole ETH, <code>32</code> to <code>8192</code>. Leave the key out for no custom threshold. A target of consolidations needs one, see <a href="#consolidation-capacity">Consolidation capacity</a>.</td></tr>
 <tr><td><code>eb</code></td><td>integer</td><td>validator</td><td>Optional. The validator's effective balance in whole ETH, <code>17</code> to <code>2048</code>, on a registering or consolidating entry. Only used to check <a href="#consolidation-capacity">consolidation capacity</a>, and otherwise ignored. Leave it out to assume a <code>0x01</code> validator of <code>32</code> ETH.</td></tr>
 <tr><td><code>consolidation_target</code></td><td>string</td><td>validator</td><td>Optional. The 48-byte BLS public key, in hex, of the validator this one consolidates into.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
 <p>A validator entry either registers (it may have <code>index</code> and <code>sweep_threshold</code>) or consolidates (it has <code>consolidation_target</code>, and neither <code>index</code> nor <code>sweep_threshold</code>: a consolidation uses no PQ key and has no sweep threshold). Either may have <code>eb</code>. A builder entry has only <code>pubkey</code>, and <code>index</code> when indices are given.</p>
 <p>The command refuses a file when:</p>
@@ -311,7 +325,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <li><strong>Consolidation</strong> (128 bytes): its BLS public key, 32 zero bytes, and the target's BLS public key. It carries no PQ material and no sweep threshold, so the command builds no key, keystore or VRF tree for it and needs no signature. A run in which every validator consolidates takes seconds.</li>
 </ul>
 <p>Consolidations are applied all at once at the post-quantum switchover fork; they do not go through the consolidation queue. The consensus layer ignores a consolidation unless its target is active and already registered for itself when the request is processed, and its source validator is then exited at the switchover instead. Submit the registrations first and wait until they are included; the file lists registrations before consolidations, so every target comes before the validators consolidating into it, and the command reminds you. When this changes the order of your input, the command says so. The fork also ignores a consolidation whose source validator has not activated by the switchover, is slashed, or has already initiated an exit, or whose target has initiated an exit. A source that has not initiated an exit is then exited at the switchover. The capacity of a target is checked within one run only: consolidations into the same target from other runs, or already pending in the ordinary <a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> queue, also take from its sweep threshold. The fork applies the pending ones first, in queue order, and then these.</p>
-<p>A registration or consolidation counts only if it is finalized at the switchover. A later request for the same validator replaces the earlier one, even a finalized one, so a request sent too close to the switchover can leave the validator with neither. Submit well ahead of it, and do not send another one shortly before.</p>
+<p>A registration or consolidation counts only if it is finalized at the switchover. A later request for the same validator replaces the earlier one, even a finalized one, so a request sent too close to the switchover can leave the validator with neither. The contracts also stop accepting requests at a fixed time, at the latest at the switchover, which is not set yet (<a href="https://eips.ethereum.org/EIPS/eip-8588">EIP-8588</a>, a draft): requests sent later fail, and those still queued in the contract at that time are lost. Submit as soon as you can, as others can fill the queue and delay your request, and do not send another one shortly before the switchover.</p>
 <h3 id="consolidation-capacity"><a class="header" href="#consolidation-capacity">Consolidation capacity</a></h3>
 <p>At the switchover, a target takes the validators consolidating into it up to its sweep threshold, which is at most 8192 ETH. The threshold is set before the consolidations, and they do not raise it; the fork only raises it to the target's own effective balance when it is below that. A target without one keeps the default of its type: 32 ETH for <code>0x01</code>, 2048 ETH for <code>0x02</code>. Give each target a sweep threshold high enough to hold itself and every validator consolidating into it, or <code>8192</code> when they hold more.</p>
 <p>For each target, the command adds up the effective balances of the target and of the validators consolidating into it: the <code>eb</code> of each <code>--from_json</code> entry, and <code>32</code> ETH, a full <code>0x01</code> validator, for any validator without one, and for every validator when run without <code>--from_json</code>. It then:</p>
@@ -323,8 +337,8 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 </ul>
 <p>The fork moves the whole balance of a consolidating validator into its target, not only its whole-ETH effective balance. The fork fills a target up to its sweep threshold, at most 8192 ETH, by balance: first from the ordinary pending consolidations, then from the pre-registered ones. Do not rely on the order among the pre-registered ones. If the target's own balance is already at its sweep threshold, nothing moves into it. Balance reserved for a validator's pending partial withdrawals does not move either. Every consolidating validator exits at the switchover, and what of its balance does not move stays on it and is swept to its withdrawal address. Every validator holds more than its effective balance. One at its maximum, <code>32</code> ETH for <code>0x01</code> or <code>2048</code> ETH for <code>0x02</code>, holds the rewards that the next sweep has not yet withdrawn: at 2.6% APR and a 6-day sweep cycle, up to about 0.043% of its effective balance, or about 3.50 ETH on 8192 ETH. Both are set above today's values to be conservative: in December 2026 a sweep of 634,240 validators takes 5.5 days. One below its maximum is not swept, and holds up to 1.25 ETH more before its effective balance rises. The command estimates the target's balance this way, taking an <code>eb</code> of <code>32</code> as a <code>0x01</code> validator, and warns when it is at least 0.1 ETH above the target's sweep threshold (its default without one, and 8192 ETH for a target that is not registered in the run): the validator whose consolidation into that target is included last will likely not fit in full, with the estimate above the threshold, rounded down to 0.1 ETH, as the most that likely stays on it and is swept. With a sweep threshold of <code>8192</code>, 256 validators of 32 ETH (8192 ETH) get the warning, with up to 3.5 ETH swept; 255 (8160 ETH, about 8163.5 ETH with rewards) do not. 248 <code>0x02</code> validators of 33 ETH (8184 ETH) with a sweep threshold of <code>8184</code> get it as well: they can hold up to about 8494 ETH, so up to 310.0 ETH would be swept.</p>
 <h2 id="output-files"><a class="header" href="#output-files">Output files</a></h2>
-<p>In build mode, writes <code>&lt;folder&gt;/validator_keys/</code> (or <code>builder_keys/</code>): a <code>keystore-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;-&lt;timestamp&gt;.json</code> keystore, for full keys its <code>.treecache</code>, and its <code>signing_protection-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;-&lt;timestamp&gt;.json</code> for each account. Keep all three: a validator client needs them to sign. Import them only after this command has signed, and follow <a href="signing_protection_file.html#the-only-safeguard">the only safeguard</a> for every key.</p>
-<p>In both modes, before signing, the command records the leaf it signs at in each key's <a href="https://eips.ethereum.org/EIPS/eip-8559">EIP-8559</a> <a href="signing_protection_file.html">signing protection file</a> next to its keystore, and creates the file if it is missing. That leaf is the SHA-256 hash of the signed message modulo <code>2^15 - 1</code>, in leaves <code>0</code> to <code>2^15 - 2</code>, the <code>OCCASIONAL</code> range that <a href="https://github.com/ethereum/ERCs/pull/2401">ERC-8570</a> reserves for occasional signers (modulo the number of leaves of a smaller, pruned devnet key). A leaf the file records as used is never signed at again: the hash is hashed again until it gives an unused leaf of the range, and the command stops if all of them are used. Other records in the file are kept. The file must be for the same key and chain, or the command stops.</p>
+<p>In build mode, writes <code>&lt;folder&gt;/validator_keys/</code> (or <code>builder_keys/</code>): a <code>keystore-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;_0-&lt;timestamp&gt;.json</code> keystore, for full keys its <code>.xmsscache</code> and a validator's <code>.vrfcache</code>, and its <code>signing_protection-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;_0-&lt;timestamp&gt;.json</code> for each account. Keep all of them: a validator client needs them to sign. Import them only after this command has signed, and follow <a href="signing_protection_file.html#the-only-safeguard">the only safeguard</a> for every key.</p>
+<p>In both modes, before signing, the command records the leaf it signs at in each key's <a href="https://eips.ethereum.org/EIPS/eip-8559">EIP-8559</a> <a href="signing_protection_file.html">signing protection file</a> next to its keystore, and creates the file if it is missing. That leaf is the SHA-256 hash of the signed message modulo <code>2^15 - 2^10</code>, in leaves <code>0</code> to <code>2^15 - 2^10 - 1</code>, the <code>OCCASIONAL</code> range that <a href="https://github.com/ethereum/ERCs/pull/2401">ERC-8570</a> reserves for occasional signers. A leaf the file records as used is never signed at again: the hash is hashed again until it gives an unused leaf of the range, and the command stops if all of them are used. Other records in the file are kept. The file must be for the same key and chain, or the command stops.</p>
 <p>Writes <code>&lt;pq_registrations_folder&gt;/pq_registrations/pq_registration_data-&lt;timestamp&gt;.json</code> containing an array of entries. Each entry includes <code>role</code>, <code>bls_pubkey</code>, <code>xmss_pubkey</code> (40 bytes), <code>vrf_root</code> (40 bytes, validators only), <code>pq_data</code>, <code>signature</code> (2264-byte proof of possession), <code>sweep_threshold</code> (validators only, <code>0</code> for none), <code>calldata</code>, <code>chain_id</code>, <code>network_name</code>, and <code>deposit_cli_version</code> (plus <code>pruned_range</code> for devnet pruned keys). A consolidation entry has <code>role</code>, <code>bls_pubkey</code>, <code>target_pubkey</code>, <code>calldata</code>, <code>chain_id</code>, <code>network_name</code>, and <code>deposit_cli_version</code>.</p>
 <h2 id="devnet-example"><a class="header" href="#devnet-example">Devnet example</a></h2>
 <p>Generate pruned registration calldata on a devnet:</p>
@@ -334,7 +348,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
   --mnemonic "&lt;MNEMONIC&gt;" \
   --start_index 0 \
   --num_keys 1 \
-  --devnet_leanxmss_leaves 16 \
+  --devnet_leanxmss_leaves 65536 \
   --keystore_password "&lt;PASSWORD&gt;"
 </code></pre>
 <p>To sign again with the keystores this wrote, without building them again, add <code>--pq_keystores_folder validator_keys</code>: only while the keys are not yet imported into a validator client. Once a key is imported, never sign with this command again; see <a href="signing_protection_file.html#the-only-safeguard">the only safeguard</a>.</p>
@@ -345,7 +359,13 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 </ul>
 <p>These addresses are the same on every network. Check that the contract is deployed first: <code>cast code --rpc-url "$RPC_URL" "$CONTRACT"</code> must not print <code>0x</code>. A transaction to an address without code can succeed without registering anything.</p>
 <p>There is no fee besides gas. Send no ETH with the call: the contract reverts if you do.</p>
-<p>Before you send, check that the validator or builder is in the beacon state; a validator whose deposit is still pending is not. The consensus layer ignores a request for a public key it does not know: the transaction still succeeds and emits its log, but the request is not retried, and you have to send it again later. Afterwards, verify on the consensus layer that the registration was recorded: a successful transaction does not prove it.</p>
+<p>Before you send, check that the validator or builder:</p>
+<ul>
+<li>is in the beacon state; a validator whose deposit is still pending is not. Send the request later, once it is.</li>
+<li>has not started to exit. A validator or builder that has can no longer register. A registration that a validator made before it started to exit is kept.</li>
+</ul>
+<p>The consensus layer ignores the request otherwise: the transaction still succeeds and emits its log, but the request is not retried.</p>
+<p>Afterwards, verify on the consensus layer that the registration was recorded: a successful transaction does not prove it.</p>
 <pre><code class="language-sh">CONTRACT=0x8b60B223EedAaffD3d87794C0233a8cB540a8483
 cast code --rpc-url "$RPC_URL" "$CONTRACT"
 CALLDATA=$(jq -r '.[0].calldata' pq_registrations/pq_registration_data-*.json)
@@ -353,8 +373,8 @@ cast send --rpc-url "$RPC_URL" --private-key "$WITHDRAWAL_KEY" "$CONTRACT" "$CAL
 </code></pre>
 <h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
 <ul>
-<li>Building a full <code>2^32</code> leanXMSS tree takes hours per key on the CPU (or minutes on a GPU with <code>--use-gpu</code>), and a validator's <code>2^32</code> VRF tree takes minutes on the CPU (or seconds on a GPU with <code>--use-gpu</code>). Use <code>--devnet_leanxmss_leaves</code> for devnet testing.</li>
-<li><strong>A leaf is used.</strong> <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> accepts a proof of possession at any leaf. Each registration is signed with an unused leaf of its leanXMSS key, one of leaves <code>0</code> to <code>2^15 - 2</code>, and the command ends with a warning about it. Your validator client or other signer must never sign with a used leaf of these keys again: leanXMSS is stateful, and signing twice with one leaf lets others forge signatures at that leaf, on messages you never signed (see <a href="leanxmss_leaf_reuse.html">leanXMSS leaf reuse</a>). The warning names each key's signing protection file, which records the used leaves. That file is the only safeguard: import it, as the command left it, together with its key into your validator client or signer, and never sign with this command for that key again. Follow the steps of <a href="signing_protection_file.html#the-only-safeguard">the only safeguard</a>.</li>
+<li>Building a full <code>2^32</code> leanXMSS tree takes hours per key on the CPU (or minutes on a GPU with <code>--use-gpu</code>). A validator's <code>2^32</code> VRF tree, built with it, adds 1 to 2% to that. Use <code>--devnet_leanxmss_leaves</code> for devnet testing.</li>
+<li><strong>A leaf is used.</strong> <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> accepts a proof of possession at any leaf. Each registration is signed with an unused leaf of its leanXMSS key, one of leaves <code>0</code> to <code>2^15 - 2^10 - 1</code>, and the command ends with a warning about it. Your validator client or other signer must never sign with a used leaf of these keys again: leanXMSS is stateful, and signing twice with one leaf lets others forge signatures at that leaf, on messages you never signed (see <a href="leanxmss_leaf_reuse.html">leanXMSS leaf reuse</a>). The warning names each key's signing protection file, which records the used leaves. That file is the only safeguard: import it, as the command left it, together with its key into your validator client or signer, and never sign with this command for that key again. Follow the steps of <a href="signing_protection_file.html#the-only-safeguard">the only safeguard</a>.</li>
 </ul>
 
                     </main>
@@ -362,11 +382,11 @@ cast send --rpc-url "$RPC_URL" --private-key "$WITHDRAWAL_KEY" "$CONTRACT" "$CAL
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
                             <a rel="prev" href="builder.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                                <i class="fa fa-angle-left"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
                             <a rel="next prefetch" href="scripted_keygen.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
                         <div style="clear: both"></div>
@@ -376,16 +396,21 @@ cast send --rpc-url "$RPC_URL" --private-key "$WITHDRAWAL_KEY" "$CONTRACT" "$CAL
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
                     <a rel="prev" href="builder.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                        <i class="fa fa-angle-left"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
                     <a rel="next prefetch" href="scripted_keygen.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -394,15 +419,16 @@ cast send --rpc-url "$RPC_URL" --private-key "$WITHDRAWAL_KEY" "$CONTRACT" "$CAL
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>
