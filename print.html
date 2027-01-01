@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a6e1d333.js";
+            window.path_to_searchindex_js = "searchindex-53dba25e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-983177cb.js"></script>
@@ -261,7 +261,7 @@
 <p><strong><a href="#builder">builder</a></strong>: For builders only, not validators. Generate builder keys and a builder deposit per <a href="https://eips.ethereum.org/EIPS/eip-8282">EIP-8282</a>. If you want to stake ETH and run a validator, use <strong><a href="#new-mnemonic">new-mnemonic</a></strong> instead.</p>
 </li>
 <li>
-<p><strong><a href="#pq-registration">pq-registration</a></strong>: Generate <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> post-quantum registration calldata offline for validators or builders.</p>
+<p><strong><a href="#pq-registration">pq-registration</a></strong>: Generate <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> post-quantum registration calldata offline for existing validators or builders, before the Izar upgrade.</p>
 </li>
 </ul>
 <h2 id="canonical-deposit-contract-and-launchpad"><a class="header" href="#canonical-deposit-contract-and-launchpad">Canonical Deposit Contract and Launchpad</a></h2>
@@ -298,6 +298,7 @@ Please be sure that your ETH is deposited only to this deposit contract address,
 </ul>
 </li>
 </ul>
+<p>The deposit addresses above are for validators. Send a deposit created with the <code>builder</code> command only to the <a href="#where-to-send-the-deposit">builder deposit contract</a>, <code>0x0000bFF46984e3725691FA540a8C7589300D8282</code>, and never to a validator deposit contract: the ETH would be lost.</p>
 <h2 id="contributing"><a class="header" href="#contributing">Contributing</a></h2>
 <p>This project is open-source and welcomes contributions from the community. If you would like to contribute to the <code>ethstaker-deposit-cli</code>, please read the <a href="#local-development-instructions">Local Development Instructions</a>, fork the project, and create a pull request with a description of the changes you have made and why.</p>
 <h2 id="support"><a class="header" href="#support">Support</a></h2>
@@ -324,33 +325,36 @@ Please be sure that your ETH is deposited only to this deposit contract address,
 <li><strong>Linux</strong>: Look for a file with <code>linux</code> in the name.</li>
 </ul>
 </li>
-<li>
-<p>Extract the contents of the zipped file</p>
-</li>
-<li>
-<p>Open a terminal or command prompt and navigate to the extracted folder</p>
-</li>
 </ol>
 <p>For other installation options, including building with python or virtualenv and docker image instructions, go <a href="#other-install-options">here</a></p>
-<h2 id="step-2-verify-the-installation"><a class="header" href="#step-2-verify-the-installation">Step 2: Verify the Installation</a></h2>
+<h2 id="step-2-verify-and-extract-the-download"><a class="header" href="#step-2-verify-and-extract-the-download">Step 2: Verify and Extract the Download</a></h2>
 <ol>
 <li>
 <p>Make sure you have <a href="https://cli.github.com/">the GitHub CLI installed</a>.</p>
 </li>
 <li>
-<p>Verify the attestation against the corresponding file but be sure to replace the contents with the exact file name:</p>
+<p>Open a terminal or command prompt and navigate to the folder that holds the file you downloaded. Do not extract it yet.</p>
+</li>
+<li>
+<p>Verify the attestation of the file. Replace the file name with the exact one, and <code>v*.*.*</code> with the version you downloaded, such as <code>v1.4.0</code>:</p>
 </li>
 </ol>
-<pre><code class="language-sh">gh attestation verify ethstaker_deposit-cli-*******-***.*** --repo ethstaker/ethstaker-deposit-cli
+<pre><code class="language-sh">gh attestation verify ethstaker_deposit-cli-*******-***.*** --repo ethstaker/ethstaker-deposit-cli --source-ref refs/tags/v*.*.*
 </code></pre>
+<p><code>--source-ref</code> makes sure that the file was built for that version. Without it, the command also accepts test builds of this repository. The notes of newer releases have this command with the commit of the release added as <code>--source-digest</code>, which is stricter still.</p>
 <p>This step requires you to be online. If you want to perform this offline, follow <a href="https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/verifying-attestations-offline">these instructions from GitHub</a>.</p>
-<ol start="3">
-<li>You should see <code>✓ Verification succeeded!</code> in the output <strong>otherwise do not continue</strong>.</li>
+<ol start="4">
+<li>
+<p>You should see <code>✓ Verification succeeded!</code> in the output <strong>otherwise do not continue</strong>.</p>
+</li>
+<li>
+<p>Extract the file, and navigate to the extracted folder.</p>
+</li>
 </ol>
 <h2 id="step-3-usage"><a class="header" href="#step-3-usage">Step 3: Usage</a></h2>
 <p><strong>Windows users:</strong> You should replace <code>./deposit</code> with <code>deposit.exe</code> to run properly.</p>
 <p><strong>MacOS users:</strong> In order to run from the terminal, you must first open the file to bypass MacOS code signing issues. Do so by right-clicking the <code>deposit</code> file and then selecting <code>Open</code>.</p>
-<p><strong>Linux users:</strong> On Unix-based systems, keystores and the bls_deposit_data*.json have 440/-r--r----- file permissions (user &amp; group read only). This improves security by limiting which users and processes that have access to these files. If you are getting permission denied errors when handling your keystores, consider changing which user/group owns the file (with chown) or, if need be, change the file permissions with chmod.</p>
+<p><strong>Linux users:</strong> On Unix-based systems, keystores and the bls_deposit_data*.json have 400/-r-------- file permissions (read only, for your user). This improves security by limiting which users and processes that have access to these files. If you are getting permission denied errors when handling your keystores, consider changing which user/group owns the file (with chown) or, if need be, change the file permissions with chmod.</p>
 <p>Determine which command best suits what you would like to accomplish:</p>
 <ul>
 <li>
@@ -502,13 +506,13 @@ source .venv/bin/activate
 <li>
 <p><strong>Create keys and <code>bls_deposit_data-*.json</code></strong></p>
 <p>Run the following command to enter the interactive CLI:</p>
-<pre><code class="language-sh">docker run -it --rm -v $(pwd)/validator_keys:/app/validator_keys ethstaker/ethstaker-deposit-cli
+<pre><code class="language-sh">docker run -it --rm -v $(pwd)/validator_keys:/app/validator_keys ghcr.io/ethstaker/ethstaker-deposit-cli:latest
 </code></pre>
 <p>You can also run the tool with optional arguments:</p>
-<pre><code class="language-sh">docker run -it --rm -v $(pwd)/validator_keys:/app/validator_keys ethstaker/ethstaker-deposit-cli new-mnemonic --num_validators=&lt;NUM_VALIDATORS&gt; --mnemonic_language=english
+<pre><code class="language-sh">docker run -it --rm -v $(pwd)/validator_keys:/app/validator_keys ghcr.io/ethstaker/ethstaker-deposit-cli:latest new-mnemonic --num_validators=&lt;NUM_VALIDATORS&gt; --mnemonic_language=english
 </code></pre>
 <p>Example for 1 validator on the <a href="https://hoodi.launchpad.ethereum.org/">Hoodi testnet</a> using english:</p>
-<pre><code class="language-sh">docker run -it --rm -v $(pwd)/validator_keys:/app/validator_keys ethstaker/ethstaker-deposit-cli new-mnemonic --num_validators=1 --mnemonic_language=english --chain=hoodi
+<pre><code class="language-sh">docker run -it --rm -v $(pwd)/validator_keys:/app/validator_keys ghcr.io/ethstaker/ethstaker-deposit-cli:latest new-mnemonic --num_validators=1 --mnemonic_language=english --chain=hoodi
 </code></pre>
 <p>For any other command, mount its output folder, as step 3 of Option 3 shows.</p>
 </li>
@@ -1092,6 +1096,9 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <h2 id="output-files-6"><a class="header" href="#output-files-6">Output files</a></h2>
 <p>A successful call to this command will result in one or many <a href="#keystore-file">keystore files</a> created, one per builder, and one builder deposit data (<code>builder_deposit_data-*.json</code>) file created. This file follows the same structure as the <a href="#deposit-data-file">Deposit Data file</a>, with two differences: <code>withdrawal_credentials</code> always uses the builder prefix (<code>0xb0</code>) followed by the withdrawal address, and <code>amount</code> has no protocol-defined maximum. Where the network and platform support it, a <a href="#leanxmss-keystores">leanXMSS keystore</a>, its tree cache and its <a href="#signing-protection-file">signing protection file</a> are also created for each builder, which takes hours. If you will register these keys with <a href="#pq-registration">pq-registration</a>, import the leanXMSS keystores into your validator client or signer only after it has signed, with the signing protection files it updated: see <a href="#the-only-safeguard">the only safeguard</a>.</p>
 <p>From the <a href="#stop-date-for-bls-deposits">stop date for BLS deposits</a>, no deposit data file is created for mainnet.</p>
+<h2 id="where-to-send-the-deposit"><a class="header" href="#where-to-send-the-deposit">Where to send the deposit</a></h2>
+<p>Send a builder deposit only to the builder deposit contract of <a href="https://eips.ethereum.org/EIPS/eip-8282">EIP-8282</a>, <code>0x0000bFF46984e3725691FA540a8C7589300D8282</code>. Check that it is deployed on your network first: <code>cast code --rpc-url "$RPC_URL" 0x0000bFF46984e3725691FA540a8C7589300D8282</code> must not print <code>0x</code>.</p>
+<p><strong>Never send it to the validator deposit contract.</strong> That contract accepts the deposit, but the signature in this file is only valid for the builder deposit contract. The consensus layer drops the deposit and the ETH is <strong>lost</strong>. This also applies before the Glamsterdam upgrade: this file cannot be used to become a builder at the upgrade through the validator deposit contract.</p>
 <h2 id="example-usage-9"><a class="header" href="#example-usage-9">Example Usage</a></h2>
 <pre><code class="language-sh">./deposit builder
 </code></pre>
@@ -1106,6 +1113,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 
 <h2 id="description-10"><a class="header" href="#description-10">Description</a></h2>
 <p>Generates <a href="https://eips.ethereum.org/EIPS/eip-8483">EIP-8483</a> post-quantum registration calldata offline for validators or builders. Account seeds are derived from your mnemonic per <a href="https://eips.ethereum.org/EIPS/eip-8517">ERC-8517</a> (<code>m/5326/3600/&lt;chain_id&gt;/&lt;role&gt;/&lt;account&gt;/0</code>).</p>
+<p><strong>Only for validators and builders that already exist, and only before the Izar upgrade.</strong> This command links a new post-quantum key to an existing validator or builder. It does not create one: a new validator has to be deposited first, and can register once it is in the beacon state. Registrations are expected to close about 4 days before Izar, the post-quantum switchover; the exact time is not set yet. Validators and builders that have not registered by then are exited at Izar.</p>
 <p>The command works in one of two modes:</p>
 <ul>
 <li><strong>Build</strong> (default): builds each account's leanXMSS key, writes its <a href="https://eips.ethereum.org/EIPS/eip-8519">ERC-8519</a> keystore and tree cache, then signs the registration. A full key takes hours: the command measures this machine first, warns how long it will take, builds one key at a time on all CPU cores, and shows the time remaining. These are the same keystores <code>new-mnemonic</code> and <code>existing-mnemonic</code> write.</li>
@@ -1118,7 +1126,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <h2 id="options"><a class="header" href="#options">Options</a></h2>
 <ul>
 <li><code>--role</code>: <code>validator</code> (default, 80-byte <code>pq_data</code> with VRF root, 2394-byte <code>calldata</code>) or <code>builder</code> (40-byte <code>pq_data</code>, 2352-byte <code>calldata</code>). With <code>--from_json</code>, the role comes from the file, and a different <code>--role</code> is an error.</li>
-<li><code>--from_json</code>: a JSON file that describes the whole batch, instead of <code>--bls_pubkeys</code>, <code>--num_keys</code>, <code>--sweep_thresholds</code> and <code>--consolidation_targets</code>. It must give the <code>chain_id</code> of the network. See <a href="#batch-file---from_json">Batch file</a>.</li>
+<li><code>--from_json</code>: a JSON file that describes the whole batch, instead of <code>--bls_pubkeys</code>, <code>--num_keys</code>, <code>--sweep_thresholds</code> and <code>--consolidation_targets</code>. Its <code>chain_id</code> selects the network, so <code>--chain</code> is not needed. See <a href="#batch-file---from_json">Batch file</a>.</li>
 <li><code>--chain</code> / <code>--devnet_chain_setting</code>: target network (<code>--devnet_chain_setting</code> overrides <code>--chain</code>). A <code>--devnet_chain_setting</code> must include <code>chain_id</code>, the EIP-155 chain ID, between <code>1</code> and <code>2^31 - 1</code> for ERC-8517 derivation, and <code>genesis_validator_root</code> for the signing protection files. <code>--chain ephemery</code> does not work, as its chain ID changes with each reset: use <code>--devnet_chain_setting</code>, as shown in <a href="#ephemery">Ephemery</a>.</li>
 <li><code>--mnemonic</code> / <code>--mnemonic_language</code> / <code>--mnemonic_password</code>: BIP-39 mnemonic. ERC-8517 PQ seeds are always derived from it; the matching <code>m/12381/3600/&lt;index&gt;/0/0</code> BLS pubkeys are too, unless <code>--bls_pubkeys</code> or <code>--from_json</code> is given. In that case any valid mnemonic can be used, including a <a href="#using-a-new-mnemonic">new one</a>. Best left out, so that the command asks for the mnemonic and it stays out of your shell history. In build mode it is asked for twice, as a typing error can go unnoticed otherwise.</li>
 <li><code>--bls_pubkeys</code>: comma- or space-separated list of 48-byte hex BLS public keys to bind to, for validators or builders whose BLS keys were not derived from <code>--mnemonic</code> (another mnemonic, DVT, imported keystores). No BLS signature is needed: the calldata is authorised by sending it from the withdrawal or execution address. One registration is generated per pubkey, and a pubkey given twice is refused.</li>
@@ -1132,7 +1140,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <li><code>--keystore_password</code>: password of the keystores. In build mode it encrypts the new keystores; in reuse mode it decrypts the existing ones. It is asked for only when a validator or builder registers: a run of consolidations writes no keystore and needs neither it nor <code>--mnemonic</code>.</li>
 <li><code>--folder</code>: parent directory where <code>validator_keys/</code> (or <code>builder_keys/</code>) is created for the keystores and tree caches, in build mode.</li>
 <li><code>--pq_registrations_folder</code>: parent directory where <code>pq_registrations/</code> is created. Defaults to <code>--folder</code>.</li>
-<li><code>--pq_keystores_folder</code>: turns on reuse mode. A folder holding one <code>keystore-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;_0-*.json</code> keystore, with its <code>.xmsscache</code>, for each account to register, such as the <code>validator_keys</code> folder of <code>new-mnemonic</code>. The keystores are checked against <code>--mnemonic</code> before use. Devnet keystores need the same <code>--devnet_leanxmss_leaves</code> they were built with.</li>
+<li><code>--pq_keystores_folder</code>: turns on reuse mode. A folder holding one <code>keystore-m_5326_3600_&lt;chain_id&gt;_&lt;role&gt;_&lt;index&gt;_0-*.json</code> keystore, with its <code>.xmsscache</code>, for each account to register, such as the <code>validator_keys</code> folder of <code>new-mnemonic</code>. The keystores are checked against <code>--mnemonic</code> before use, and a run in which no validator registers is refused, as it would not check them. A link to a keystore stands for the keystore itself: the signing protection file next to that one is used. Devnet keystores need the same <code>--devnet_leanxmss_leaves</code> they were built with.</li>
 </ul>
 <h2 id="using-a-new-mnemonic"><a class="header" href="#using-a-new-mnemonic">Using a new mnemonic</a></h2>
 <p>The PQ keys do not have to come from the mnemonic of your BLS keys. To have the command generate a new one, give the BLS public keys of your validators or builders with <code>--bls_pubkeys</code> or <code>--from_json</code>, and leave out <code>--mnemonic</code>:</p>
@@ -1144,7 +1152,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 <p>With <code>--bls_pubkeys</code> or <code>--from_json</code>, a later run for other validators or builders must continue at the next unused account index. The same mnemonic and index always give the same PQ key, and the consensus layer ignores a registration of a PQ key that another validator or builder has registered, although its transaction succeeds. After a run with three BLS public keys from index <code>0</code>, continue at <code>3</code>:</p>
 <pre><code class="language-sh">./deposit.sh pq-registration --chain hoodi --start_index 3 --bls_pubkeys 0x&lt;pubkey 4&gt;
 </code></pre>
-<p>In build mode, the command refuses an account index whose keystore is already in <code>validator_keys/</code> (or <code>builder_keys/</code>) of <code>--folder</code>. It cannot see keystores in other folders or on other computers, so note which indices you have used. For another mnemonic, use another <code>--folder</code>.</p>
+<p>In build mode, the command refuses an account index whose keystore is already in <code>validator_keys/</code> (or <code>builder_keys/</code>) of <code>--folder</code>. In both modes, it refuses a key that a file in <code>pq_registrations/</code> of <code>--pq_registrations_folder</code> already registers for another validator or builder. In build mode, it also refuses one already registered for the same validator or builder. It only knows that once the keys are built, and then names the new files to delete: their signing protection file lacks the leaves the key has used. It cannot see keystores and registrations in other folders or on other computers, so note which indices you have used. For another mnemonic, use another <code>--folder</code>.</p>
 <h2 id="batch-file---from_json"><a class="header" href="#batch-file---from_json">Batch file (<code>--from_json</code>)</a></h2>
 <p><code>--from_json &lt;file&gt;</code> describes every validator or builder of a run in one file, instead of the parallel lists of <code>--bls_pubkeys</code>, <code>--sweep_thresholds</code> and <code>--consolidation_targets</code>. The command checks the whole file before it asks for anything, and refuses a file that breaks any rule below, naming the place (such as <code>$.data[2].sweep_threshold</code>) and the reason. It never guesses what a file means.</p>
 <pre><code class="language-json">{
@@ -1166,7 +1174,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 </thead>
 <tbody>
 <tr><td><code>role</code></td><td>string</td><td>Required. <code>"validator"</code> or <code>"builder"</code>, exactly (lower case).</td></tr>
-<tr><td><code>chain_id</code></td><td>integer</td><td>Required. The EIP-155 chain ID of the network the file is for, such as <code>560048</code> for Hoodi or <code>1</code> for mainnet. If it differs from the chain ID of <code>--chain</code> or <code>--devnet_chain_setting</code>, the command refuses the file, once the network is chosen.</td></tr>
+<tr><td><code>chain_id</code></td><td>integer</td><td>Required. The EIP-155 chain ID of the network the file is for, such as <code>560048</code> for Hoodi or <code>1</code> for mainnet. It selects the built-in network, without a prompt. For any other network, give <code>--devnet_chain_setting</code>. If <code>--chain</code> or <code>--devnet_chain_setting</code> is given and has a different chain ID, the command refuses the file.</td></tr>
 <tr><td><code>data</code></td><td>array</td><td>Required. At least one entry.</td></tr>
 </tbody>
 </table>
@@ -1241,7 +1249,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
   ]
 }
 </code></pre>
-<pre><code class="language-sh">./deposit.sh pq-registration --chain hoodi --from_json batch.json
+<pre><code class="language-sh">./deposit.sh pq-registration --from_json batch.json
 </code></pre>
 <h2 id="registrations-and-consolidations"><a class="header" href="#registrations-and-consolidations">Registrations and consolidations</a></h2>
 <p>Each validator gets one of two requests:</p>
@@ -1251,6 +1259,7 @@ Including sensitive arguments when executing CLI commands poses a security risk,
 </ul>
 <p>Consolidations are applied all at once at the post-quantum switchover fork; they do not go through the consolidation queue. The consensus layer ignores a consolidation unless its target is active and already registered for itself when the request is processed, and its source validator is then exited at the switchover instead. Submit the registrations first and wait until they are included; the file lists registrations before consolidations, so every target comes before the validators consolidating into it, and the command reminds you. When this changes the order of your input, the command says so. The fork also ignores a consolidation whose source validator has not activated by the switchover, is slashed, or has already initiated an exit, or whose target has initiated an exit. A source that has not initiated an exit is then exited at the switchover. The capacity of a target is checked within one run only: consolidations into the same target from other runs, or already pending in the ordinary <a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> queue, also take from its sweep threshold. The fork applies the pending ones first, in queue order, and then these.</p>
 <p>A registration or consolidation counts only if it is finalized at the switchover. A later request for the same validator replaces the earlier one, even a finalized one, so a request sent too close to the switchover can leave the validator with neither. The contracts also stop accepting requests at a fixed time, at the latest at the switchover, which is not set yet (<a href="https://eips.ethereum.org/EIPS/eip-8588">EIP-8588</a>, a draft): requests sent later fail, and those still queued in the contract at that time are lost. Submit as soon as you can, as others can fill the queue and delay your request, and do not send another one shortly before the switchover.</p>
+<p><strong>Do not consolidate a validator that others consolidate into</strong>, also not in a later run. Its consolidation replaces its registration, so theirs are ignored, and they exit at the switchover. Consolidate them into the new target as well. The command refuses this within one run, but it does not know the requests of earlier runs.</p>
 <h3 id="consolidation-capacity"><a class="header" href="#consolidation-capacity">Consolidation capacity</a></h3>
 <p>At the switchover, a target takes the validators consolidating into it up to its sweep threshold, which is at most 8192 ETH. The threshold is set before the consolidations, and they do not raise it; the fork only raises it to the target's own effective balance when it is below that. A target without one keeps the default of its type: 32 ETH for <code>0x01</code>, 2048 ETH for <code>0x02</code>. Give each target a sweep threshold high enough to hold itself and every validator consolidating into it, or <code>8192</code> when they hold more.</p>
 <p>For each target, the command adds up the effective balances of the target and of the validators consolidating into it: the <code>eb</code> of each <code>--from_json</code> entry, and <code>32</code> ETH, a full <code>0x01</code> validator, for any validator without one, and for every validator when run without <code>--from_json</code>. It then:</p>
@@ -1405,7 +1414,7 @@ jq .pubkey ./verification_key/keystore-m_12381_3600_0_0_0-&lt;timestamp&gt;.json
 </ul>
 <p>With several GPUs, the command uses one, usually the fastest, and shows its name before it builds. If it shows the graphics unit inside your CPU instead of your graphics card, the driver of the card is missing.</p>
 <p>The command also helps to choose between CPU and GPU. Without <code>--use-gpu</code>, it times the GPU too if there is one. With <code>--use-gpu</code>, it times the CPU too if a key takes the GPU 2 hours or more. It then shows both times, in a red frame if the one you did not choose is clearly faster (yours takes over 10% longer), and builds the keys as you asked. If the GPU driver crashes while it is timed, or takes over 5 minutes, the command says so: with <code>--use-gpu</code> it then stops, without it the keys are built on the CPU. To switch, stop it with Ctrl-C and run the command with or without <code>--use-gpu</code>. After <code>new-mnemonic</code>, run <a href="#existing-mnemonic"><code>existing-mnemonic</code></a> with the mnemonic you just wrote down, as <code>new-mnemonic</code> would create another one. This writes the BLS keystores and the deposit data file again: delete those of the first run, so that you do not deposit twice.</p>
-<p><strong>Only samples of the GPU's work are cross-checked.</strong> The GPU hashes one level of each tree, and eth-xmss-vrf-gpu hashes the first, middle and last node of that level again on the CPU. This catches a GPU or driver that hashes wrongly every time: the command then stops, and does not write that key. A random fault in another node gives a wrong public key that still passes every check, and is only caught by <a href="#building-keys-twice"><code>--build-twice</code></a>. To check all of the GPU's work, build a key without <code>--use-gpu</code> as well, and compare the <code>pubkey</code> of the two keystores.</p>
+<p><strong>Only samples of the GPU's work are cross-checked.</strong> The GPU hashes one level of each tree in batches, and eth-xmss-vrf-gpu hashes one node of every batch again on the CPU, at a position that varies, and also the first and last node of the level. This catches a GPU or driver that hashes every node wrongly, or a whole batch: the command then stops, does not write that key, and lists the files of the keys that the same GPU built before it in this run. Do not use those either. A fault in only some nodes of a batch can spare the one checked, and then gives a wrong public key that still passes every check. <a href="#building-keys-twice"><code>--build-twice</code></a> catches it only if the two builds differ, as with a random fault. To check all of the GPU's work, build a key without <code>--use-gpu</code> as well, and compare the <code>pubkey</code> of the two keystores.</p>
 <p>Validators' VRF trees are hashed on the GPU as well, in seconds per tree.</p>
 <h2 id="example-usage-12"><a class="header" href="#example-usage-12">Example Usage</a></h2>
 <p>A devnet with pruned leanXMSS keys:</p>
@@ -1525,26 +1534,26 @@ jq .pubkey ./verification_key/keystore-m_12381_3600_0_0_0-&lt;timestamp&gt;.json
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <pre><code class="language-JSON">[
   {
-    "pubkey":"962195958e742b8dc5b2a25adede82fc5cd661827cb1e1237025e3d7847801aa5584d5bfdc6893413264cccfbff54128",
-    "withdrawal_credentials":"02000000000000000000000000000000219ab540356cBB839Cbe05303d7705Fa",
+    "pubkey":"b3e445d43871965d890a398f719348a1405ac72e35b92727cc570026f54471af7ea7b2040622a8fd0b5bfb2a209b5911",
+    "withdrawal_credentials":"02000000000000000000000000000000219ab540356cbb839cbe05303d7705fa",
     "amount":64000000000,
-    "signature":"a2d56afe4540d5b506aea614848a0838b66c8707a91aa73cdb0e7b59d819f16be64881b5b621184b1668f4f1d024094a1861c5af783ded675b5763047c069c5eb805649f7c04656c96b31b0bccc34ed93c8fcd8f2e4a9e5c03453f305089d765",
-    "deposit_message_root":"f9bdb1e800b8f9f0db98c77271745e3c6140f18bf420543bda84fa92c393ddc7",
-    "deposit_data_root":"7cda08cd57c303f8af720b10a0852408bc31e015cb552f0029fc1024b8a1d615",
-    "fork_version":"01017000",
+    "signature":"8c2d89c0fdb72ddb136d48bac7130abba04d98084aa707bea002423616edd9bd98c2b74307a26dc2ecdde4de8fa8a112087fb299bf1990b0afa88033411eaf6027480e96f89b92fef3fd7ce2bd8d6388328bafdd2517c075af02631f18ba2d55",
+    "deposit_message_root":"b6cfa873ea9b2b238a01e7529472f48a2718022772e86973a1b2ec72e53cd2ac",
+    "deposit_data_root":"40c3e4f75174c1220dcaf1990394f27b9800fd3bdf177a956d5fc2b785f51e6a",
+    "fork_version":"10000910",
     "network_name":"hoodi",
-    "deposit_cli_version":"1.2.2"
+    "deposit_cli_version":"2.0.0"
   },
   {
-    "pubkey":"86ee0b826d7d5262324ace2fba4ed5f09a1cbef80552e3d945279f19bc4118a98e9a93257eb4c7731ccc10c19835d24f",
-    "withdrawal_credentials":"01000000000000000000000000000000219ab540356cBB839Cbe05303d7705Fa",
+    "pubkey":"aeb399bf5648b0e9980c1731824c269631a41320c3d7f730c40587e1a37a5e1c8b5755fd90080a7b3fb90d3fd419c0a7",
+    "withdrawal_credentials":"01000000000000000000000000000000219ab540356cbb839cbe05303d7705fa",
     "amount":32000000000,
-    "signature":"83b227d72d9f1362d8676a61b91bb3882059e89c7d862d8030b1d37e890143869c105a78efce2a734f202da95076782219010e896ec9f8328a9e553134773626810d6c455bc1250a20e52a01684c051dd3e46151587267214cbb396673a13e89",
-    "deposit_message_root":"99dbb2392fef277c15e710ca0ead058c024adce15f9e8f369bbaea939c0009ed",
-    "deposit_data_root":"0fcb16fdb536b00a037a3ccde67187d21abfb726d677e40709ae6910d44377a5",
-    "fork_version":"01017000",
+    "signature":"89cf595397e424f7eb1576407915b9daa4ea30121df213570cd039b73ff269acda925100c72de3f1d7ac6687c8efe1860d3dfbc1d31ca302bca30037394282d599ce811fcfdf02f313bccb2860247d91a2a30fcd86002f9b434aab6d82897962",
+    "deposit_message_root":"46090380073ce3729e784a1f2ee0581d59936399dfd046e35d17673d27a4867b",
+    "deposit_data_root":"38b157a5c2b8bb1c8ee0634a55ea95f189864df6ec72e2680bd9b5c69fee601c",
+    "fork_version":"10000910",
     "network_name":"hoodi",
-    "deposit_cli_version":"1.2.2"
+    "deposit_cli_version":"2.0.0"
   }
 ]
 </code></pre>
@@ -1613,6 +1622,7 @@ jq .pubkey ./verification_key/keystore-m_12381_3600_0_0_0-&lt;timestamp&gt;.json
 <li><strong>Stop.</strong> Never run <code>pq-registration</code>, or any other tool that signs, with this key again.</li>
 <li><strong>Import the key and this file together</strong> into your validator client or signer: the keystore, its <code>.xmsscache</code>, a validator's <code>.vrfcache</code>, and the signing protection file as <code>pq-registration</code> left it in step 2. Not a copy made before step 2: it lacks the used leaf.</li>
 <li><strong>From then on, only that validator client or signer signs</strong> with the key. The signing protection file left behind is out of date from its first signature on: never sign with it. To move the key to another validator client, export the signing protection file from the old one, and import it into the new one before the new one signs.</li>
+<li><strong>Never restore that validator client or signer from a backup or snapshot</strong> of its database, disk or virtual machine, and never run a copy of it. It would not know the leaves used since then, and could sign at them again. If you lost it and have no signing protection file exported after its last signature, do not sign with the key again.</li>
 </ol>
 <p>A key that is not registered with <code>pq-registration</code> skips steps 2 and 3: import it with the signing protection file the command that created it wrote.</p>
 <p>The file is not authenticated: whoever can change it can remove a used leaf and make a signer use it again. Store and move it with the same care as the keystore. Unlike the keystore, it is not read-only, so that <code>pq-registration</code> can update it.</p>
@@ -1628,8 +1638,8 @@ jq .pubkey ./verification_key/keystore-m_12381_3600_0_0_0-&lt;timestamp&gt;.json
 </ul>
 </li>
 </ul>
-<p><code>pq-registration</code> keeps every record already in the file, and adds the leaf it signs the proof of possession at as a range of its own. That leaf is one of leaves <code>0</code> to <code>2^15 - 2^10 - 1</code>, the <code>OCCASIONAL</code> range that <a href="https://github.com/ethereum/ERCs/pull/2401">ERC-8570</a> reserves for occasional signers such as this tool (leaves <code>2^15 - 2^10</code> to <code>2^15 - 1</code> are reserved for messages with a leaf of their own, such as exits, and the leaves above them for validator clients and other signers with recurring duties). It is the SHA-256 hash of the signed message, as a big-endian number, modulo the size of that range. A copy of the file that does not record the proof of possession picks the same leaf again for the same message: never sign with such a copy. Another message, for example with another BLS key, very likely picks another leaf. A leaf the file records as used is never signed at again, whatever the message: the command hashes the hash again, until it gives an unused leaf of the range, and stops if all of them are used.</p>
-<p>While <code>pq-registration</code> records a leaf, it locks a file next to the signing protection file, with the same name and <code>.lock</code> added, so that two runs at the same time never take the same leaf. The lock file holds nothing and does not need to be copied. The lock only protects one file on one computer. A copy of the file elsewhere, or a second keystore of the same key, such as one written by another <code>pq-registration</code> run in Build mode, keeps its own record: signing the same message with it signs at the same leaf again, and another message gets the same leaf with a probability of 1 in 31,744. Keep one signing protection file per key, and sign only with it.</p>
+<p><code>pq-registration</code> keeps every record already in the file, and adds the leaf it signs the proof of possession at. It writes the used leaves as sorted ranges, and merges ranges that overlap or follow each other without a gap. If the file has several entries for one key, it merges them into the first, with all their used leaves, signed blocks and signed attestations, and removes the others. Exact duplicates among the signed blocks and attestations are written once. Fields that EIP-8559 does not define are kept: entries or ranges in which they differ are not merged. The leaf it signs at is one of leaves <code>0</code> to <code>2^15 - 2^10 - 1</code>, the <code>OCCASIONAL</code> range that <a href="https://github.com/ethereum/ERCs/pull/2401">ERC-8570</a> reserves for occasional signers such as this tool (leaves <code>2^15 - 2^10</code> to <code>2^15 - 1</code> are reserved for messages with a leaf of their own, such as exits, and the leaves above them for validator clients and other signers with recurring duties). It is the SHA-256 hash of the signed message, as a big-endian number, modulo the size of that range. A copy of the file that does not record the proof of possession picks the same leaf again for the same message: never sign with such a copy. Another message, for example with another BLS key, very likely picks another leaf. A leaf the file records as used is never signed at again, whatever the message: the command hashes the hash again, until it gives an unused leaf of the range, and stops if all of them are used.</p>
+<p>While <code>pq-registration</code> records a leaf, it locks a file next to the signing protection file, with the same name and <code>.lock</code> added, so that two runs at the same time never take the same leaf. The lock file holds nothing and does not need to be copied. The lock only protects one file on one computer. A copy of the file elsewhere, or a second keystore of the same key, such as one written by another <code>pq-registration</code> run in Build mode, keeps its own record: signing the same message with it signs at the same leaf again, and another message gets the same leaf with a probability of 1 in 31,744. Keep one signing protection file per key, and sign only with it. A file with several hard links is refused, as each would become a separate record.</p>
 <h2 id="example-4"><a class="header" href="#example-4">Example</a></h2>
 <p>After <code>pq-registration</code>:</p>
 <pre><code class="language-JSON">{
